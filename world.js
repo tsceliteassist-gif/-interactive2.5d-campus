@@ -7,6 +7,19 @@ const destinations = [
   { name: 'Proof Lab', location: [20, 10], projects: [['The PAIL Institute', 'Featured project for pregnancy and infant loss education, professional training, and community support. Platform owner: Nneka Hall’s nonprofit. Build and support partner: TSC Elite Assist AI.']] },
 ];
 
+// Spread project markers around their district so each project has its own destination.
+const projectDestinations = destinations.flatMap(district =>
+  district.projects.map((project, index) => ({
+    name: project[0],
+    location: [
+      district.location[0] + (index % 2 === 0 ? 19 : -19),
+      district.location[1] + (index % 2 === 0 ? 17 : -17) + Math.floor(index / 2) * 12,
+    ],
+    projects: [project],
+  })),
+);
+const globeDestinations = [...destinations, ...projectDestinations];
+
 const canvas = document.querySelector('canvas');
 const context = canvas.getContext('2d');
 const panel = document.querySelector('dialog');
@@ -76,7 +89,7 @@ function draw(now) {
       point(p.x, p.y, grid ? 1.15 : .7, Math.abs(a - current) < 4 ? '#5deeff' : grid ? '#36778e' : '#275164');
     }
   }
-  markers = destinations.flatMap(destination => {
+  markers = globeDestinations.flatMap(destination => {
     const p = project(...destination.location, radius);
     if (p.z < .08) return [];
     point(p.x, p.y, destination === selected ? 14 : 9, '#ffbf5455');
@@ -115,7 +128,7 @@ function open(destination) {
   panel.showModal();
 }
 
-for (const destination of destinations) {
+for (const destination of globeDestinations) {
   const button = document.createElement('button');
   button.textContent = destination.name;
   button.onclick = () => visit(destination);
@@ -145,7 +158,7 @@ canvas.onpointerup = event => {
 document.querySelector('form').onsubmit = event => {
   event.preventDefault();
   const query = event.currentTarget.querySelector('input').value.toLowerCase().replace(/^take me to\s+/, '').trim();
-  const destination = query && destinations.find(item => [item.name, ...(item.aliases ?? []), ...item.projects.map(([name]) => name)].some(name => name.toLowerCase() === query));
+  const destination = query && globeDestinations.find(item => [item.name, ...(item.aliases ?? [])].some(name => name.toLowerCase() === query));
   document.querySelector('output').textContent = destination ? '' : 'Enter a destination or project name.';
   if (destination) visit(destination);
 };
