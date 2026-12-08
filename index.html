@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TSC Elite World</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050912;color:#eefaff;font:16px system-ui}main{max-width:1100px;margin:auto;padding:24px}h1{margin:0;color:#f8cd76}p{line-height:1.5}canvas{display:block;width:100%;height:min(65vh,650px);touch-action:none;cursor:grab;background:radial-gradient(ellipse,#102c43,transparent 70%)}button,input{font:inherit;padding:.65rem;background:#0a1726;color:inherit;border:1px solid #467487;border-radius:6px}button{cursor:pointer}button:hover,button:focus-visible,a{color:#f8cd76}nav,form,.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}dialog{background:#0a1726;color:inherit;border:1px solid #5deaff;border-radius:12px;max-width:min(90vw,550px);padding:25px}dialog::backdrop{background:#020711bd}
+</style>
+<main>
+<h1>TSC Elite World</h1>
+<p>Drag to rotate the globe or ask A.I.D.E. to take you to a project.</p>
+<canvas aria-label="Rotating project globe. Use the destinations below to explore."></canvas>
+<div class="controls"><button id="closer" aria-label="Zoom in">+</button><button id="farther" aria-label="Zoom out">−</button><button id="pause">Pause rotation</button><button id="reset">Reset view</button></div>
+<form><input aria-label="A.I.D.E. command" placeholder="Take me to Proof Lab" required><button>Ask A.I.D.E.</button><output aria-live="polite"></output></form>
+<nav aria-label="Destinations"></nav>
+<dialog aria-labelledby="destination"><h2 id="destination"></h2><section></section><button id="back">Return to orbit</button></dialog>
+</main>
+<script type="module" src="./world.js"></script>
+</html>
